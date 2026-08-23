@@ -8,7 +8,12 @@ import { SocketService } from './socket/socket.service';
 import { ExpiryWorker } from './workers/expiry.worker';
 import { prisma } from './config/db';
 
-const PORT = parseInt(process.env.PORT || '5000', 10);
+let portValue = process.env.PORT || '5000';
+portValue = portValue.replace(/['"]/g, '');
+let PORT = parseInt(portValue, 10);
+if (isNaN(PORT)) {
+  PORT = 5000;
+}
 
 const server = http.createServer(app);
 
