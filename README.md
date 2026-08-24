@@ -4,6 +4,18 @@
 
 SeatFlow is a production-grade ticket booking platform for high-demand events (like concerts and movie screenings). It solves the core concurrency challenges of high-demand sales: preventing double-bookings, managing temporary seat holds, reclaiming abandoned checkout holds automatically, and coordinating an automated waitlist with time-limited booking offers.
 
+## 🚀 Live Demo
+
+- **Frontend**: [ticket-booking-system-frontend-amber.vercel.app](https://ticket-booking-system-frontend-amber.vercel.app)
+- **Backend API**: [ticket-booking-system-53ae.onrender.com](https://ticket-booking-system-53ae.onrender.com/health)
+
+### Demo Accounts
+| Role | Email | Password |
+|------|-------|----------|
+| Customer | customer@seatflow.com | password123 |
+| Organiser | organiser@seatflow.com | password123 |
+| Admin | admin@seatflow.com | password123 |
+
 ---
 
 ## 1. Problem & Solution
