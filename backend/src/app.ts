@@ -11,8 +11,28 @@ import organizerRoutes from './routes/organizer.routes';
 const app = express();
 
 // Standard middlewares
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  // Allow all Vercel deployment URLs (production + preview)
+  /https:\/\/ticket-booking-system-frontend.*\.vercel\.app$/,
+  // Explicit production URL from env
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (mobile apps, curl, Postman)
+    if (!origin) return callback(null, true);
+    const isAllowed = allowedOrigins.some((allowed) =>
+      typeof allowed === 'string' ? allowed === origin : (allowed as RegExp).test(origin)
+    );
+    if (isAllowed) {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS: Origin ${origin} not allowed`));
+    }
+  },
   credentials: true,
 }));
 
